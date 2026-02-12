@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uber Long Trips MVP Simulator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="header">
+            <h1>Long Trips MVP Features Demo</h1>
+            <p class="subtitle">Interactive simulator for 50+ mile ride improvements</p>
+            <div class="simulation-controls">
+                <button class="play-simulation-btn" id="playSimulationBtn" onclick="toggleSimulation()">
+                    <span class="play-icon">▶</span>
+                    <span class="play-text">Play Simulation</span>
+                </button>
+                <button class="stop-simulation-btn" id="stopSimulationBtn" onclick="stopSimulation()" style="display: none;">
+                    <span>⏹</span>
+                </button>
+            </div>
+            <div class="simulation-progress" id="simulationProgress">
+                <div class="progress-text" id="progressText"></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="apps-container">
+            <!-- RIDER APP SECTION -->
+            <div class="app-section">
+                <div class="feature-selector">
+                    <h2>🚗 Uber Rider App</h2>
+                    <select id="riderFeatureSelect" onchange="switchRiderFeature()">
+                        <option value="default">Select a rider feature...</option>
+                        <option value="pre-schedule">Pre-Scheduled Long Trip</option>
+                        <option value="planned-stops">Planned Stops Feature</option>
+                        <option value="amenities">Trip Amenities View</option>
+                    </select>
+                    <p class="feature-description" id="riderDescription">
+                        Choose a feature to see it in the rider app
+                    </p>
+                </div>
+
+                <!-- Rider iPhone Mockup -->
+                <div class="iphone">
+                    <div class="notch"></div>
+                    <div class="iphone-screen" id="riderScreen">
+                        <!-- Rider Home Screen -->
+                        <div class="home-screen" id="riderHomeScreen">
+                            <div class="status-bar">
+                                <span class="time">9:46</span>
+                                <div class="status-icons">
+                                    <span>📶</span>
+                                    <span>📶</span>
+                                    <span>🔋</span>
+                                </div>
+                            </div>
+                            <div class="app-grid">
+                                <div class="app-icon" onclick="openRiderApp()">
+                                    <div class="icon-bg uber-icon">
+                                        <img src="images/logos/Uber-app-logo.png" alt="Uber" class="app-logo">
+                                    </div>
+                                    <span class="app-name">Uber</span>
+                                </div>
+                            </div>
+                            <div class="home-indicator"></div>
+                        </div>
+
+                        <!-- Rider Uber App -->
+                        <div class="uber-app" id="riderAppScreen">
+                            <div class="status-bar">
+                                <span class="time">9:46 ✈️</span>
+                                <div class="status-icons">
+                                    <span>📶</span>
+                                    <span>📶</span>
+                                    <span>🔋</span>
+                                </div>
+                            </div>
+
+                            <div class="uber-header">
+                                <div class="uber-tabs">
+                                    <div class="uber-tab active">
+                                        <span class="tab-icon">🚗</span>
+                                        <span>Uber</span>
+                                    </div>
+                                    <div class="uber-tab">
+                                        <span class="tab-icon">📦</span>
+                                        <span>Courier</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="search-section">
+                                <div class="search-bar">
+                                    <span class="search-icon">🔍</span>
+                                    <span class="search-text">Where to?</span>
+                                    <button class="later-btn">
+                                        <span>📅</span>
+                                        <span>Later</span>
+                                    </button>
+                                </div>
+
+                                <!-- Rider Feature Overlays -->
+                                <div class="feature-overlay" id="rider-pre-schedule">
+                                    <div class="schedule-card">
+                                        <h3>📅 Schedule Your Long Trip</h3>
+                                        <p class="schedule-subtitle">Book up to 7 days in advance</p>
+                                        <div class="schedule-form">
+                                            <div class="form-group">
+                                                <label>Pickup Date</label>
+                                                <input type="text" value="Feb 15, 2026" readonly>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Pickup Time</label>
+                                                <input type="text" value="8:00 AM" readonly>
+                                            </div>
+                                            <div class="commitment-info">
+                                                <div class="info-icon">✓</div>
+                                                <div class="info-text">
+                                                    <strong>Driver commits 2 hours before</strong>
+                                                    <p>Guaranteed pickup or full refund</p>
+                                                </div>
+                                            </div>
+                                            <div class="schedule-benefits">
+                                                <div class="benefit-item">✓ Locked-in pricing</div>
+                                                <div class="benefit-item">✓ Priority matching</div>
+                                                <div class="benefit-item">✓ No surge pricing</div>
+                                            </div>
+                                        </div>
+                                        <button class="request-btn">Schedule Long Trip</button>
+                                    </div>
+                                </div>
+
+                                <div class="feature-overlay" id="rider-planned-stops">
+                                    <div class="stops-card">
+                                        <h3>🛣️ Plan Your Stops</h3>
+                                        <p class="stops-subtitle">Add up to 1 stop on your long trip</p>
+                                        <div class="route-display">
+                                            <div class="route-point">
+                                                <div class="route-dot start"></div>
+                                                <div class="route-info">
+                                                    <strong>Kempegowda Airport</strong>
+                                                    <span>Pickup location</span>
+                                                </div>
+                                            </div>
+                                            <div class="route-line"></div>
+                                            <div class="route-point stop">
+                                                <div class="route-dot"></div>
+                                                <div class="route-info">
+                                                    <strong>+ Add Stop</strong>
+                                                    <span>Gas, Rest, Food</span>
+                                                </div>
+                                            </div>
+                                            <div class="stop-options">
+                                                <button class="stop-btn">⛽ Gas</button>
+                                                <button class="stop-btn">🚻 Rest</button>
+                                                <button class="stop-btn">🍔 Food</button>
+                                            </div>
+                                            <div class="route-line"></div>
+                                            <div class="route-point">
+                                                <div class="route-dot end"></div>
+                                                <div class="route-info">
+                                                    <strong>NEXUS SHANTINIKETAN</strong>
+                                                    <span>Destination</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="stops-note">
+                                            ℹ️ Timer pauses during stops • Max 15 min per stop
+                                        </div>
+                                        <button class="request-btn">Confirm Trip with Stop</button>
+                                    </div>
+                                </div>
+
+                                <div class="feature-overlay" id="rider-amenities">
+                                    <div class="driver-card">
+                                        <div class="driver-header">
+                                            <img src="https://ui-avatars.com/api/?name=Rajesh+Kumar&background=4a90e2&size=80" alt="Driver" class="driver-photo">
+                                            <div class="driver-info">
+                                                <h3>Rajesh Kumar</h3>
+                                                <div class="driver-rating">⭐ 4.9 (2,847 trips)</div>
+                                                <div class="driver-badge-container">
+                                                    <span class="long-trip-badge">🏆 LONG TRIP PRO</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="amenities-section">
+                                            <h4>Long Trip Amenities</h4>
+                                            <div class="amenities-grid">
+                                                <div class="amenity-item">
+                                                    <span class="amenity-icon">🔌</span>
+                                                    <span class="amenity-label">Phone Charger</span>
+                                                    <span class="amenity-status">✓</span>
+                                                </div>
+                                                <div class="amenity-item">
+                                                    <span class="amenity-icon">🧳</span>
+                                                    <span class="amenity-label">Extra Luggage</span>
+                                                    <span class="amenity-status">✓</span>
+                                                </div>
+                                                <div class="amenity-item">
+                                                    <span class="amenity-icon">💧</span>
+                                                    <span class="amenity-label">Water Bottles</span>
+                                                    <span class="amenity-status">✓</span>
+                                                </div>
+                                                <div class="amenity-item">
+                                                    <span class="amenity-icon">❄️</span>
+                                                    <span class="amenity-label">Climate Control</span>
+                                                    <span class="amenity-status">✓</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="vehicle-info">
+                                            <h4>Vehicle Details</h4>
+                                            <div class="vehicle-details">
+                                                <span>🚗 Honda City • White • KA-01-AB-1234</span>
+                                            </div>
+                                        </div>
+                                        <div class="driver-stats">
+                                            <div class="stat-item">
+                                                <div class="stat-value">156</div>
+                                                <div class="stat-label">Long Trips</div>
+                                            </div>
+                                            <div class="stat-item">
+                                                <div class="stat-value">98%</div>
+                                                <div class="stat-label">Completion</div>
+                                            </div>
+                                            <div class="stat-item">
+                                                <div class="stat-value">4.9</div>
+                                                <div class="stat-label">Rating</div>
+                                            </div>
+                                        </div>
+                                        <button class="request-btn">Confirm Driver</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bottom-nav">
+                                <div class="nav-item active">
+                                    <span class="nav-icon">🏠</span>
+                                    <span class="nav-label">Home</span>
+                                </div>
+                                <div class="nav-item">
+                                    <span class="nav-icon">⋮⋮</span>
+                                    <span class="nav-label">Services</span>
+                                </div>
+                                <div class="nav-item">
+                                    <span class="nav-icon">📋</span>
+                                    <span class="nav-label">Activity</span>
+                                </div>
+                                <div class="nav-item">
+                                    <span class="nav-icon">🎁</span>
+                                    <span class="nav-label">Offers</span>
+                                </div>
+                                <div class="nav-item">
+                                    <span class="nav-icon">👤</span>
+                                    <span class="nav-label">Account</span>
+                                </div>
+                            </div>
+
+                            <div class="home-indicator"></div>
+                            <button class="back-btn" onclick="closeRiderApp()">←</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DRIVER APP SECTION -->
+            <div class="app-section">
+                <div class="feature-selector">
+                    <h2>👨‍✈️ Uber Driver App</h2>
+                    <select id="driverFeatureSelect" onchange="switchDriverFeature()">
+                        <option value="default">Select a driver feature...</option>
+                        <option value="return-guarantee">Return Trip Guarantee</option>
+                        <option value="trip-preview">Transparent Trip Preview</option>
+                        <option value="long-trip-badge">Long Trip Badge & Priority</option>
+                    </select>
+                    <p class="feature-description" id="driverDescription">
+                        Choose a feature to see it in the driver app
+                    </p>
+                </div>
+
+                <!-- Driver iPhone Mockup -->
+                <div class="iphone">
+                    <div class="notch"></div>
+                    <div class="iphone-screen" id="driverScreen">
+                        <!-- Driver Home Screen -->
+                        <div class="home-screen driver-home" id="driverHomeScreen">
+                            <div class="status-bar">
+                                <span class="time">9:46</span>
+                                <div class="status-icons">
+                                    <span>📶</span>
+                                    <span>📶</span>
+                                    <span>🔋</span>
+                                </div>
+                            </div>
+                            <div class="app-grid">
+                                <div class="app-icon" onclick="openDriverApp()">
+                                    <div class="icon-bg driver-icon">
+                                        <img src="images/logos/Uber-Driver-app-logo.png" alt="Uber Driver" class="app-logo">
+                                    </div>
+                                    <span class="app-name">Uber Driver</span>
+                                </div>
+                            </div>
+                            <div class="home-indicator"></div>
+                        </div>
+
+                        <!-- Driver Uber App -->
+                        <div class="uber-app driver-app" id="driverAppScreen">
+                            <div class="status-bar">
+                                <span class="time">9:46</span>
+                                <div class="status-icons">
+                                    <span>📶</span>
+                                    <span>📶</span>
+                                    <span>🔋</span>
+                                </div>
+                            </div>
+
+                            <div class="driver-header">
+                                <div class="driver-profile-mini">
+                                    <img src="https://ui-avatars.com/api/?name=Driver&background=0D8ABC&size=40" alt="Driver">
+                                    <button class="online-btn">Online ⚡</button>
+                                </div>
+                                <div class="demand-badge">Demand is very high 🔥</div>
+                            </div>
+
+                            <div class="driver-map">
+                                <div class="map-placeholder">
+                                    <div class="map-pin">📍</div>
+                                    <p>Waiting for ride requests...</p>
+                                </div>
+                            </div>
+
+                            <!-- Driver Feature Overlays -->
+                            <div class="feature-overlay" id="driver-return-guarantee">
+                                <button class="feature-close-btn" onclick="hideDriverFeature()">×</button>
+                                <div class="trip-request-card">
+                                    <div class="guarantee-banner">
+                                        <div class="guarantee-icon">🎯</div>
+                                        <div class="guarantee-text">
+                                            <h3>Long Trip Guarantee</h3>
+                                            <p>Earn +50% if no return trip</p>
+                                        </div>
+                                    </div>
+                                    <div class="trip-details">
+                                        <div class="trip-badge">LONG TRIP</div>
+                                        <div class="trip-info">
+                                            <div class="trip-row">
+                                                <span class="label">Distance:</span>
+                                                <span class="value">68 miles</span>
+                                            </div>
+                                            <div class="trip-row">
+                                                <span class="label">Est. Duration:</span>
+                                                <span class="value">1h 15min</span>
+                                            </div>
+                                            <div class="trip-row">
+                                                <span class="label">Your Earnings:</span>
+                                                <span class="value">₹2,450</span>
+                                            </div>
+                                            <div class="trip-row highlight">
+                                                <span class="label">Guarantee Bonus:</span>
+                                                <span class="value">+₹1,225</span>
+                                            </div>
+                                            <div class="guarantee-note">
+                                                💡 If no return trip within 60 min
+                                            </div>
+                                        </div>
+                                        <div class="action-buttons">
+                                            <button class="decline-btn">Decline</button>
+                                            <button class="accept-btn">Accept</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="feature-overlay" id="driver-trip-preview">
+                                <button class="feature-close-btn" onclick="hideDriverFeature()">×</button>
+                                <div class="trip-request-card">
+                                    <h3>🗺️ Trip Preview</h3>
+                                    <p class="preview-subtitle">See destination before accepting</p>
+                                    <div class="trip-preview-map">
+                                        <div class="route-line-visual"></div>
+                                        <div class="location-marker start">A</div>
+                                        <div class="location-marker end">B</div>
+                                    </div>
+                                    <div class="trip-details">
+                                        <div class="location-detail">
+                                            <strong>📍 Pickup:</strong>
+                                            <span>Kempegowda Intl Airport</span>
+                                        </div>
+                                        <div class="location-detail">
+                                            <strong>🎯 Destination:</strong>
+                                            <span>NEXUS SHANTINIKETAN, Whitefield</span>
+                                        </div>
+                                        <div class="trip-row">
+                                            <span class="label">Distance:</span>
+                                            <span class="value">68 miles</span>
+                                        </div>
+                                        <div class="trip-row">
+                                            <span class="label">Est. Time:</span>
+                                            <span class="value">1h 15min</span>
+                                        </div>
+                                        <div class="trip-row">
+                                            <span class="label">Your Earnings:</span>
+                                            <span class="value">₹2,450</span>
+                                        </div>
+                                    </div>
+                                    <div class="action-buttons">
+                                        <button class="decline-btn">Decline</button>
+                                        <button class="accept-btn">Accept</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="feature-overlay" id="driver-long-trip-badge">
+                                <button class="feature-close-btn" onclick="hideDriverFeature()">×</button>
+                                <div class="badge-enrollment-card">
+                                    <div class="badge-header">
+                                        <div class="badge-icon">🏆</div>
+                                        <h3>Become a Long Trip Pro</h3>
+                                    </div>
+                                    <p class="badge-subtitle">Earn more with long-distance trips</p>
+                                    <div class="benefits-list">
+                                        <div class="benefit">
+                                            <span class="benefit-icon">✓</span>
+                                            <div class="benefit-text">
+                                                <strong>Priority Matching</strong>
+                                                <p>Get matched first for 50+ mile trips</p>
+                                            </div>
+                                        </div>
+                                        <div class="benefit">
+                                            <span class="benefit-icon">✓</span>
+                                            <div class="benefit-text">
+                                                <strong>Return Trip Guarantee</strong>
+                                                <p>Earn 50% bonus if no return trip</p>
+                                            </div>
+                                        </div>
+                                        <div class="benefit">
+                                            <span class="benefit-icon">✓</span>
+                                            <div class="benefit-text">
+                                                <strong>Special Badge</strong>
+                                                <p>Show riders you're a long trip expert</p>
+                                            </div>
+                                        </div>
+                                        <div class="benefit">
+                                            <span class="benefit-icon">✓</span>
+                                            <div class="benefit-text">
+                                                <strong>Higher Earnings</strong>
+                                                <p>Long trips typically earn 2-3x more</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="enrollment-stats">
+                                        <div class="stat">
+                                            <div class="stat-value">₹4,200</div>
+                                            <div class="stat-label">Avg. per long trip</div>
+                                        </div>
+                                        <div class="stat">
+                                            <div class="stat-value">87%</div>
+                                            <div class="stat-label">Get return trip</div>
+                                        </div>
+                                    </div>
+                                    <button class="request-btn">Enroll in Long Trip Program</button>
+                                </div>
+                            </div>
+
+                            <div class="home-indicator"></div>
+                            <button class="back-btn" onclick="closeDriverApp()">←</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

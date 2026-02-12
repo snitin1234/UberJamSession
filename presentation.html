@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Long Trips MVP Solution - Uber Product Strategy</title>
+    <link rel="stylesheet" href="presentation/css/presentation.css">
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide Navigation -->
+        <div class="slide-counter" id="slideCounter">1 / 12</div>
+        <div class="navigation-hint">Use ← → arrow keys or click to navigate</div>
+
+        <!-- Slide 1: Title -->
+        <div class="slide active" id="slide-1">
+            <div class="slide-content title-slide">
+                <h1>Long Trips MVP Solution</h1>
+                <h2>Improving C/R for 50+ Mile Rides</h2>
+                <div class="title-meta">
+                    <p>Uber Product Strategy</p>
+                    <p class="date">February 2026</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Problem Statement -->
+        <div class="slide" id="slide-2">
+            <div class="slide-content">
+                <h1>Problem Statement</h1>
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Current State:</h3>
+                        <ul>
+                            <li>C/R materially worse for 50+ mile trips</li>
+                            <li>Long trips growing in volume</li>
+                            <li>High LTV customer segment underserved</li>
+                        </ul>
+                        <h3>Opportunity:</h3>
+                        <ul>
+                            <li>Untapped segment with strong LTV potential</li>
+                            <li>Growing demand signal</li>
+                            <li>Clear product gap to address</li>
+                        </ul>
+                        <div class="goal-box">
+                            <strong>Goal:</strong> Increase C/R for 50+ mile trips to match or exceed platform average
+                        </div>
+                    </div>
+                    <div class="column screenshot-column">
+                        <img src="images/screenshots/Uber-app-screen.jpg" alt="Uber App" class="app-screenshot">
+                        <p class="caption">Current Uber rider experience</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Root Cause Analysis -->
+        <div class="slide" id="slide-3">
+            <div class="slide-content">
+                <h1>Root Cause Analysis</h1>
+                <div class="two-column">
+                    <div class="column">
+                        <div class="insight-box driver">
+                            <h3>👨‍✈️ Driver Side:</h3>
+                            <ul>
+                                <li>Uncertainty about return trip (deadhead miles)</li>
+                                <li>Fuel/charge anxiety for EVs</li>
+                                <li>Long commitment without guaranteed return fare</li>
+                                <li>Break/bathroom needs on long trips</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="insight-box rider">
+                            <h3>🚗 Rider Side:</h3>
+                            <ul>
+                                <li>Driver cancellations closer to pickup</li>
+                                <li>Longer wait times for initial match</li>
+                                <li>Price uncertainty/surge pricing</li>
+                                <li>Lack of amenities info (stops, etc.)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="key-insight">
+                    <strong>🔑 Key Insight:</strong> Information asymmetry and commitment risk are core blockers
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: User Research Insights -->
+        <div class="slide" id="slide-4">
+            <div class="slide-content">
+                <h1>User Research Insights</h1>
+                <div class="two-column">
+                    <div class="column">
+                        <div class="quote-box driver-quote">
+                            <h3>What we heard from drivers:</h3>
+                            <blockquote>"I don't want to drive 60 miles and come back empty"</blockquote>
+                            <blockquote>"What if I need a bathroom break?"</blockquote>
+                            <blockquote>"Long trips mess up my earnings flow"</blockquote>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="quote-box rider-quote">
+                            <h3>What we heard from riders:</h3>
+                            <blockquote>"Driver cancelled 3 times before pickup"</blockquote>
+                            <blockquote>"Waited 25 minutes for a match"</blockquote>
+                            <blockquote>"Didn't know if I could ask for a rest stop"</blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="key-insight">
+                    <strong>🔑 Key Insight:</strong> Information asymmetry and commitment risk
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: MVP Solution Framework -->
+        <div class="slide" id="slide-5">
+            <div class="slide-content">
+                <h1>MVP Solution Framework</h1>
+                <h2 class="subtitle">3-Pillar Approach</h2>
+                <div class="pillars">
+                    <div class="pillar">
+                        <div class="pillar-number">1</div>
+                        <h3>Driver Incentives & Guarantees</h3>
+                        <p>Reduce uncertainty and deadhead risk</p>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-number">2</div>
+                        <h3>Enhanced Matching & Commitment</h3>
+                        <p>Improve reliability of matches</p>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-number">3</div>
+                        <h3>Trip Experience Improvements</h3>
+                        <p>Better in-trip experience for both sides</p>
+                    </div>
+                </div>
+                <div class="philosophy">
+                    <strong>Philosophy:</strong> Address root causes with minimal complexity
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Pillar 1 - Driver Incentives -->
+        <div class="slide" id="slide-6">
+            <div class="slide-content">
+                <h1>Pillar 1: Driver Incentives</h1>
+                <div class="feature-showcase">
+                    <div class="feature-list">
+                        <h3>MVP Features:</h3>
+                        <div class="feature-item">
+                            <span class="checkmark">✅</span>
+                            <div>
+                                <strong>Return Trip Guarantee</strong>
+                                <p>Guarantee 50% of fare as bonus if no return trip within 60 min</p>
+                                <p class="benefit">→ Reduces deadhead risk immediately</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="checkmark">✅</span>
+                            <div>
+                                <strong>Long Trip Badge & Priority</strong>
+                                <p>Drivers opt-in to long trips</p>
+                                <p class="benefit">→ Priority matching for high-value rides</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="checkmark">✅</span>
+                            <div>
+                                <strong>Transparent Trip Preview</strong>
+                                <p>Show destination before acceptance</p>
+                            </div>
+                        </div>
+                        <div class="success-metric">
+                            <strong>Success Metric:</strong> +25% acceptance rate
+                        </div>
+                    </div>
+                    <div class="feature-screenshot">
+                        <div class="screenshot-note">Live demo available →</div>
+                        <p class="caption">Driver features in simulator</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Pillar 2 - Matching & Commitment -->
+        <div class="slide" id="slide-7">
+            <div class="slide-content">
+                <h1>Pillar 2: Matching & Commitment</h1>
+                <div class="feature-showcase">
+                    <div class="feature-list">
+                        <h3>MVP Features:</h3>
+                        <div class="feature-item">
+                            <span class="checkmark">✅</span>
+                            <div>
+                                <strong>Pre-Scheduled Long Trips</strong>
+                                <p>Book up to 7 days in advance</p>
+                                <p>Driver commits 2 hours before pickup</p>
+                                <p class="benefit">→ Cancellation penalties after commitment</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="checkmark">✅</span>
+                            <div>
+                                <strong>Higher Match Quality</strong>
+                                <p>Prioritize closer drivers with experience</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="checkmark">✅</span>
+                            <div>
+                                <strong>Dual Confirmation System</strong>
+                                <p>Lock match after both parties confirm</p>
+                            </div>
+                        </div>
+                        <div class="success-metric">
+                            <strong>Success Metric:</strong> -40% cancellation rate
+                        </div>
+                    </div>
+                    <div class="feature-screenshot">
+                        <div class="screenshot-note">See rider app demo →</div>
+                        <p class="caption">Pre-schedule feature</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Pillar 3 - Trip Experience -->
+        <div class="slide" id="slide-8">
+            <div class="slide-content">
+                <h1>Pillar 3: Trip Experience</h1>
+                <div class="feature-showcase">
+                    <div class="feature-list">
+                        <h3>MVP Features:</h3>
+                        <div class="feature-item">
+                            <span class="checkmark">✅</span>
+                            <div>
+                                <strong>Planned Stops Feature</strong>
+                                <p>Add 1 stop in trip request (gas, rest, food)</p>
+                                <p>Driver sees upfront, timer pauses</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="checkmark">✅</span>
+                            <div>
+                                <strong>Long Trip Amenities Info</strong>
+                                <p>Phone chargers, luggage space confirmed</p>
+                                <p>Optional comfort features (water, snacks)</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="checkmark">✅</span>
+                            <div>
+                                <strong>In-Trip Communication</strong>
+                                <p>Pre-set messages for updates</p>
+                            </div>
+                        </div>
+                        <div class="success-metric">
+                            <strong>Success Metric:</strong> +15% satisfaction score
+                        </div>
+                    </div>
+                    <div class="feature-screenshot">
+                        <div class="screenshot-note">Interactive demo ready →</div>
+                        <p class="caption">Stops & amenities features</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: MVP Scope & Phasing -->
+        <div class="slide" id="slide-9">
+            <div class="slide-content">
+                <h1>MVP Scope & Phasing</h1>
+                <div class="timeline">
+                    <div class="phase">
+                        <div class="phase-header phase-1">
+                            <h3>Phase 1: Launch</h3>
+                            <span class="duration">Weeks 1-6</span>
+                        </div>
+                        <ul>
+                            <li>Return Trip Guarantee</li>
+                            <li>Pre-Scheduled Long Trips</li>
+                            <li>Transparent Trip Preview</li>
+                        </ul>
+                    </div>
+                    <div class="phase">
+                        <div class="phase-header phase-2">
+                            <h3>Phase 2: Enhance</h3>
+                            <span class="duration">Weeks 7-12</span>
+                        </div>
+                        <ul>
+                            <li>Planned Stops Feature</li>
+                            <li>Dual Confirmation System</li>
+                            <li>Long Trip Badge program</li>
+                        </ul>
+                    </div>
+                    <div class="phase">
+                        <div class="phase-header phase-3">
+                            <h3>Phase 3: Optimize</h3>
+                            <span class="duration">Weeks 13-16</span>
+                        </div>
+                        <ul>
+                            <li>Amenities info & ratings</li>
+                            <li>Enhanced matching algorithm</li>
+                            <li>Performance optimization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Success Metrics & Targets -->
+        <div class="slide" id="slide-10">
+            <div class="slide-content">
+                <h1>Success Metrics & Targets</h1>
+                <div class="metrics-table">
+                    <div class="table-header">
+                        <div>Metric</div>
+                        <div>Baseline</div>
+                        <div>3-Month Target</div>
+                    </div>
+                    <div class="table-row">
+                        <div>Driver acceptance rate</div>
+                        <div>TBD</div>
+                        <div class="target">+25%</div>
+                    </div>
+                    <div class="table-row">
+                        <div>Cancellation rate</div>
+                        <div>TBD</div>
+                        <div class="target">-40%</div>
+                    </div>
+                    <div class="table-row">
+                        <div>Wait time for match</div>
+                        <div>TBD</div>
+                        <div class="target">-30%</div>
+                    </div>
+                    <div class="table-row">
+                        <div>Rider satisfaction</div>
+                        <div>TBD</div>
+                        <div class="target">+15%</div>
+                    </div>
+                    <div class="table-row">
+                        <div>Driver opt-in rate</div>
+                        <div>-</div>
+                        <div class="target">20%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Investment & Next Steps -->
+        <div class="slide" id="slide-11">
+            <div class="slide-content">
+                <h1>Investment & Next Steps</h1>
+                <div class="two-column">
+                    <div class="column">
+                        <div class="info-box">
+                            <h3>Development Investment:</h3>
+                            <ul>
+                                <li>2 engineers (backend)</li>
+                                <li>1 engineer (mobile)</li>
+                                <li>1 PM, 1 designer</li>
+                            </ul>
+                            <p class="timeline-info"><strong>Timeline:</strong> 12 weeks to full MVP</p>
+                        </div>
+                        <div class="info-box">
+                            <h3>Go-to-Market:</h3>
+                            <ul>
+                                <li>Pilot in 3 high-volume markets</li>
+                                <li>Driver communications campaign</li>
+                                <li>Rider education in-app</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="next-steps-box">
+                            <h3>Next Steps:</h3>
+                            <ol>
+                                <li>
+                                    <strong>Leadership approval on framework</strong>
+                                    <p>Align on 3-pillar approach</p>
+                                </li>
+                                <li>
+                                    <strong>Market selection for pilot</strong>
+                                    <p>Identify 3 high-volume cities</p>
+                                </li>
+                                <li>
+                                    <strong>Detailed spec & design</strong>
+                                    <p>Complete UX/UI mockups</p>
+                                </li>
+                                <li>
+                                    <strong>Build & test</strong>
+                                    <p>8 weeks development</p>
+                                </li>
+                                <li>
+                                    <strong>Pilot launch</strong>
+                                    <p>Week 10 go-live</p>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Interactive Demo -->
+        <div class="slide" id="slide-12">
+            <div class="slide-content centered">
+                <h1>Live Interactive Demo</h1>
+                <div class="demo-info">
+                    <p class="demo-description">See all MVP features in action</p>
+                    <div class="demo-links">
+                        <a href="index.html" class="demo-button" target="_blank">
+                            Launch Interactive Simulator
+                        </a>
+                    </div>
+                    <div class="demo-features">
+                        <div class="demo-feature">
+                            <span class="icon">🚗</span>
+                            <p>Rider App Features</p>
+                        </div>
+                        <div class="demo-feature">
+                            <span class="icon">👨‍✈️</span>
+                            <p>Driver App Features</p>
+                        </div>
+                        <div class="demo-feature">
+                            <span class="icon">▶️</span>
+                            <p>Auto-Play Demo</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="thank-you">Thank you!</p>
+            </div>
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button class="nav-arrow prev" id="prevBtn" onclick="previousSlide()">‹</button>
+        <button class="nav-arrow next" id="nextBtn" onclick="nextSlide()">›</button>
+    </div>
+
+    <script src="presentation/js/presentation.js"></script>
+</body>
+</html>
